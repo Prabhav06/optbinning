@@ -1,0 +1,28 @@
+{
+  "rows": 1000,
+  "prevalence": 0.3,
+  "folds": 5,
+  "mean_abs_shap_log_odds": {
+    "duration_in_month": 0.34012528691231275,
+    "credit_amount": 0.2733292420943035,
+    "number_of_existing_credits_at_this_bank": 0.05490936213464011,
+    "installment_rate_in_percentage_of_disposable_income": 0.042341330070747064
+  },
+  "metrics": {
+    "logistic": {
+      "roc_auc": 0.6275571428571428,
+      "ap": 0.4145151732469482,
+      "brier": 0.20070380263309526
+    },
+    "woe_logistic": {
+      "roc_auc": 0.6398285714285714,
+      "ap": 0.4059319463150995,
+      "brier": 0.20228053968759235
+    },
+    "xgboost": {
+      "roc_auc": 0.6524261904761905,
+      "ap": 0.41836979231664995,
+      "brier": 0.19851787822691114
+    }
+  }
+}
