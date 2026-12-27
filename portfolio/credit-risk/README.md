@@ -7,7 +7,7 @@ An educational simulation for aggregate validation only. No lending use. Python 
 
 Optional extension using [OptBinning](https://github.com/guillermo-navas-palencia/optbinning) (Apache 2.0).
 Install optbinning in the environment, then run python risk.py --woe to fit training-only
-weight-of-evidence bins before both models. This optional path needs separate verification.
+weight-of-evidence bins before both models. See woe.json for the tested run.
 The SQL, simulation, evaluation and tests here are separate work.
 
 Read features.sql first. Each application has exactly six historical months. Month m predicts
@@ -27,3 +27,16 @@ dependence, with no causal interpretation.
 For a real study use a licensed anonymized dataset with observation dates and mature
 labels. Replace sample(), validate ranges and timestamps, document missingness, check
 subgroup errors and uncertainty. This simulation cannot establish fairness or business impact.
+
+## Historical benchmark and monitoring
+Run python benchmark.py to reproduce german.json and streamlit run dashboard.py to explore both reports. Run python risk.py --woe to reproduce woe.json. Separate the two tasks in any presentation.
+
+[Statlog German Credit](https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data) via scorecardpy contains 1,000 historical risk labels. We compare four numeric financial inputs in five stratified folds. Every binning model and scaler is fit on its training fold only. Mean absolute SHAP values summarise held-out log odds and are not causal.
+
+| Model | Pooled ROC AUC | Average precision | Brier loss |
+|---|---:|---:|---:|
+| Logistic regression | .628 | .415 | .201 |
+| Weight of evidence logistic | .640 | .406 | .202 |
+| XGBoost | .652 | .418 | .199 |
+
+Differences are small. The historical data lack observation dates and cannot support time-based validation. The dashboard keeps simulated drift and calibration separate from the historical risk benchmark. No use for lending decisions.
